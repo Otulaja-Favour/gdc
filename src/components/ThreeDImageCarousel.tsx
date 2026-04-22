@@ -51,7 +51,7 @@ const EMBEDDED_CSS = `
     top: 50%;
     left: 50%;
     transform: translateY(-50%) translateX(-50%) scale(0.3); 
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
     opacity: 0;
     z-index: 1; 
     cursor: grab; 
@@ -82,13 +82,13 @@ const EMBEDDED_CSS = `
     transform: translateY(-50%) translateX(-50%) scale(1);
     opacity: 1;
     z-index: 10; /* Increased z-index */
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cascade-slider_item.now .relative {
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.2);
     border-radius: 24px;
-    transition: all 0.5s ease;
+    transition: all 0.4s ease;
 }
 
 .cascade-slider_item.now:hover {
@@ -134,7 +134,7 @@ const EMBEDDED_CSS = `
     height: auto; 
     border-radius: 24px;
     display: block;
-    transition: filter 1s ease;
+    transition: filter 0.6s ease;
 }
 
 .cascade-slider_item:not(.now) img, .cascade-slider_item:not(.now) video {
