@@ -1,4 +1,3 @@
-import React from 'react';
 import ThreeDImageCarousel from './components/ThreeDImageCarousel';
 
 function App() {
