@@ -30,77 +30,73 @@ const EMBEDDED_CSS = `
 /* --- Cascade Slider Styles --- */
 
 .cascade-slider_container {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100vw;
     height: 100vh;
     margin: 0 auto;
-    z-index: 20; 
+    z-index: 20;
     user-select: none;
-    -webkit-user-select: none; 
+    -webkit-user-select: none;
     touch-action: pan-y;
     overflow: visible;
 }
 
 .cascade-slider_slides {
     position: relative;
-    height: 100%; 
+    height: 100%;
 }
 
 .cascade-slider_item {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translateY(-50%) translateX(-50%) scale(0.3); 
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+    transform: translateY(-50%) translateX(-50%) scale(0.3);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 0;
-    z-index: 1; 
-    cursor: grab; 
+    z-index: 1;
+    cursor: grab;
 }
-.cascade-slider_item.now {
-    cursor: default;
-}
-.cascade-slider_item:active {
-    cursor: grabbing;
-}
+.cascade-slider_item.now { cursor: default; }
+.cascade-slider_item:active { cursor: grabbing; }
 
-/* Slide Positioning Classes (Core 3D Logic - MUST REMAIN IN CSS) */
+/* Slide Positioning */
 .cascade-slider_item.next {
     left: 50%;
     transform: translateY(-50%) translateX(-120%) scale(0.6) rotateY(-20deg);
     opacity: 0.8;
-    z-index: 4; 
+    z-index: 4;
 }
 .cascade-slider_item.prev {
     left: 50%;
     transform: translateY(-50%) translateX(20%) scale(0.6) rotateY(20deg);
     opacity: 0.8;
-    z-index: 4; 
+    z-index: 4;
 }
 .cascade-slider_item.now {
     top: 50%;
     left: 50%;
     transform: translateY(-50%) translateX(-50%) scale(1);
     opacity: 1;
-    z-index: 10; /* Increased z-index */
+    z-index: 10;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cascade-slider_item.now .relative {
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.2);
-    border-radius: 24px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 40px rgba(59,130,246,0.2);
+    border-radius: 20px;
     transition: all 0.4s ease;
 }
-
 .cascade-slider_item.now:hover {
     transform: translateY(-50%) translateX(-50%) scale(1.02);
     z-index: 30;
 }
-
 .cascade-slider_item.now:hover .relative {
-    box-shadow: 0 50px 150px rgba(0, 0, 0, 0.8), 0 0 60px rgba(59, 130, 246, 0.4);
+    box-shadow: 0 50px 150px rgba(0,0,0,0.8), 0 0 60px rgba(59,130,246,0.4);
 }
 
-/* Arrows - Structural CSS remains for positioning/size */
+/* Arrows */
 .cascade-slider_arrow {
     display: flex;
     align-items: center;
@@ -108,53 +104,70 @@ const EMBEDDED_CSS = `
     position: absolute;
     top: 50%;
     cursor: pointer;
-    z-index: 50; /* Ensure arrows are on top of everything */
+    z-index: 50;
     transform: translate(0, -50%);
-    width: 60px; 
-    height: 60px; 
+    width: 60px;
+    height: 60px;
     transition: all 0.3s ease;
 }
+.cascade-slider_arrow-left  { left: 20px; }
+.cascade-slider_arrow-right { right: 20px; }
 
-/* Arrow Positioning Fix (Responsive CSS) */
-.cascade-slider_arrow-left { 
-    left: 20px; 
-}
-.cascade-slider_arrow-right { 
-    right: 20px; 
-}
-
-@media screen and (min-width: 1024px) {
-    .cascade-slider_arrow-left { left: 40px; }
-    .cascade-slider_arrow-right { right: 40px; }
-}
-
-/* Images & Media */
-.cascade-slider_slides img, .cascade-slider_slides video {
-    width: 100%;
-    height: auto; 
-    border-radius: 24px;
+/* ── Images & Media ──
+   Center slide: never wider than 55vw or taller than 60vh
+   This keeps it away from screen edges on all sizes            */
+.cascade-slider_slides img,
+.cascade-slider_slides video {
     display: block;
+    border-radius: 20px;
     transition: filter 0.6s ease;
+    width: 55vw;
+    max-width: 55vw;
+    max-height: 60vh;
+    object-fit: contain;
 }
 
-.cascade-slider_item:not(.now) img, .cascade-slider_item:not(.now) video {
-    filter: grayscale(0.5) blur(4px);
+.cascade-slider_item:not(.now) img,
+.cascade-slider_item:not(.now) video {
+    filter: grayscale(0.5) blur(3px);
     opacity: 0.5;
 }
 
-/* --- Media Queries (Adjusted for Full Screen) --- */
-@media screen and (min-width: 414px) {
-    .cascade-slider_slides img, .cascade-slider_slides video { max-width: 85vw; }
-}
+/* Tablet ≥ 768px */
 @media screen and (min-width: 768px) {
-    .cascade-slider_item.next { transform: translateY(-50%) translateX(-110%) scale(0.5) rotateY(-30deg); }
-    .cascade-slider_item.prev { transform: translateY(-50%) translateX(10%) scale(0.5) rotateY(30deg); }
-    .cascade-slider_slides img, .cascade-slider_slides video { max-width: 80vw; }
+    .cascade-slider_slides img,
+    .cascade-slider_slides video {
+        width: 50vw;
+        max-width: 50vw;
+        max-height: 62vh;
+    }
+    .cascade-slider_item.next { transform: translateY(-50%) translateX(-115%) scale(0.52) rotateY(-28deg); }
+    .cascade-slider_item.prev { transform: translateY(-50%) translateX(15%) scale(0.52) rotateY(28deg); }
 }
+
+/* Desktop ≥ 1024px */
 @media screen and (min-width: 1024px) {
-    .cascade-slider_item.next { transform: translateY(-50%) translateX(-105%) scale(0.4) rotateY(-35deg); z-index: 4; }
-    .cascade-slider_item.prev { transform: translateY(-50%) translateX(5%) scale(0.4) rotateY(35deg); z-index: 4; }
-    .cascade-slider_slides img, .cascade-slider_slides video { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+    .cascade-slider_slides img,
+    .cascade-slider_slides video {
+        width: 44vw;
+        max-width: 44vw;
+        max-height: 65vh;
+    }
+    .cascade-slider_item.next { transform: translateY(-50%) translateX(-110%) scale(0.44) rotateY(-32deg); z-index: 4; }
+    .cascade-slider_item.prev { transform: translateY(-50%) translateX(10%) scale(0.44) rotateY(32deg); z-index: 4; }
+    .cascade-slider_arrow { width: 56px; height: 56px; }
+    .cascade-slider_arrow-left  { left: 40px; }
+    .cascade-slider_arrow-right { right: 40px; }
+}
+
+/* Large ≥ 1440px */
+@media screen and (min-width: 1440px) {
+    .cascade-slider_slides img,
+    .cascade-slider_slides video {
+        width: 38vw;
+        max-width: 38vw;
+        max-height: 68vh;
+    }
 }
 `;
 
